@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance | AttendX</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">🎓 AttendX</h2>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+        <a href="{{ url_for('students') }}">👨‍🎓 Students</a>
+        <a href="{{ url_for('biometric') }}">🔐 RFID & Fingerprint</a>
+        <a href="{{ url_for('attendance') }}" class="active">📅 Attendance</a>
+        <a href="{{ url_for('reports') }}">📈 Reports</a>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}">🚪 Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Attendance Management</h1>
+                <p>Mark and manage daily student attendance</p>
+            </div>
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- MARK ATTENDANCE -->
+        <section class="dashboard-section">
+
+            <h2>Mark Student Attendance</h2>
+
+            <form method="POST"
+                  action="{{ url_for('attendance') }}"
+                  class="student-form">
+
+                <div class="form-group">
+
+                    <label>Student Register Number</label>
+
+                    <input
+                        type="text"
+                        name="reg_no"
+                        placeholder="Enter Register Number"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="login-button">
+                    Mark Present
+                </button>
+
+            </form>
+
+            <p class="info-text">
+                Current version: Manual attendance using Register Number.
+                RFID and fingerprint hardware integration will be added later.
+            </p>
+
+        </section>
+
+
+        <!-- ATTENDANCE RECORDS -->
+        <section class="dashboard-section">
+
+            <h2>Attendance Records</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Register Number</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in records %}
+
+                        <tr>
+                            <td>{{ record.name }}</td>
+                            <td>{{ record.reg_no }}</td>
+                            <td>{{ record.attendance_date }}</td>
+                            <td>{{ record.attendance_time }}</td>
+
+                            <td>
+                                <span class="status-present">
+                                    {{ record.status }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5">
+                                No attendance records available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

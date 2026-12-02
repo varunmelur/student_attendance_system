@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Student Attendance System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">🎓 AttendX</h2>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <a href="{{ url_for('dashboard') }}" class="active">
+            <span>📊</span> Dashboard
+        </a>
+
+        <a href="{{ url_for('students') }}">
+            <span>👨‍🎓</span> Students
+        </a>
+
+        <a href="{{ url_for('biometric') }}">
+            <span>🔐</span> RFID & Fingerprint
+        </a>
+
+        <a href="{{ url_for('attendance') }}">
+            <span>📅</span> Attendance
+        </a>
+
+        <a href="{{ url_for('reports') }}">
+            <span>📈</span> Reports
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}">
+                <span>🚪</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to Student Attendance Management System</p>
+            </div>
+
+            <div class="admin-profile">
+                <span>👤</span>
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🎓</div>
+                <p>Total Students</p>
+                <h2>{{ total_students }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <p>Present Today</p>
+                <h2>{{ present }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">❌</div>
+                <p>Absent Today</p>
+                <h2>{{ absent }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <p>Attendance Percentage</p>
+                <h2>{{ percentage }}%</h2>
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="dashboard-section">
+
+            <h2>Quick Actions</h2>
+
+            <div class="quick-actions">
+
+                <a href="{{ url_for('students') }}"
+                   class="action-card">
+                    <span>➕</span>
+                    <h3>Add Student</h3>
+                    <p>Register new students</p>
+                </a>
+
+                <a href="{{ url_for('biometric') }}"
+                   class="action-card">
+                    <span>🔐</span>
+                    <h3>Biometric Setup</h3>
+                    <p>Assign RFID and fingerprint IDs</p>
+                </a>
+
+                <a href="{{ url_for('attendance') }}"
+                   class="action-card">
+                    <span>📅</span>
+                    <h3>Mark Attendance</h3>
+                    <p>Manage daily attendance</p>
+                </a>
+
+                <a href="{{ url_for('reports') }}"
+                   class="action-card">
+                    <span>📈</span>
+                    <h3>View Reports</h3>
+                    <p>Check attendance records</p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            Student Attendance Management System © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+
+            

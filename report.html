@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Reports | AttendX</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">🎓 AttendX</h2>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+        <a href="{{ url_for('students') }}">👨‍🎓 Students</a>
+        <a href="{{ url_for('biometric') }}">🔐 RFID & Fingerprint</a>
+        <a href="{{ url_for('attendance') }}">📅 Attendance</a>
+        <a href="{{ url_for('reports') }}" class="active">📈 Reports</a>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}">🚪 Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Attendance Reports</h1>
+                <p>View student attendance history</p>
+            </div>
+        </header>
+
+
+        <!-- REPORT SUMMARY -->
+        <section class="dashboard-section">
+
+            <h2>Attendance History</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Student Name</th>
+                            <th>Register Number</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in records %}
+
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ record.name }}</td>
+                            <td>{{ record.reg_no }}</td>
+                            <td>{{ record.attendance_date }}</td>
+                            <td>{{ record.attendance_time }}</td>
+
+                            <td>
+                                <span class="status-present">
+                                    {{ record.status }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6">
+                                No attendance records found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            AttendX - Student Attendance Management System © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Management</h1>
+        <p>Add and manage student details</p>
+
+        <form method="POST" action="{{ url_for('students') }}">
+            <input type="text" name="name" placeholder="Student Name" required>
+
+            <input type="text" name="reg_no" placeholder="Register Number" required>
+
+            <input type="text" name="department" placeholder="Department" required>
+
+            <input type="text" name="year" placeholder="Year" required>
+
+            <input type="email" name="email" placeholder="Email">
+
+            <button type="submit">Add Student</button>
+        </form>
+
+        <h2>Registered Students</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Register Number</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Email</th>
+            </tr>
+
+            {% for student in students %}
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.reg_no }}</td>
+                <td>{{ student.department }}</td>
+                <td>{{ student.year }}</td>
+                <td>{{ student.email }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <br>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+
+</body>
+</html>
